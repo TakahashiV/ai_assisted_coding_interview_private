@@ -1,197 +1,58 @@
-# Brex AI Assisted Interview Playground
+# AI-Assisted Coding Interview Playground
 
-This is a monorepo containing both the backend and frontend components for the Brex interview playground - a simple message system to get you started coding.
+Kotlin + Spring Boot REST backend and a React + Vite frontend, set up so an AI agent can build features end to end and check its own work.
 
-## Project Structure
+- **Agent guide / conventions:** [`CLAUDE.md`](CLAUDE.md) (also `AGENTS.md` for Cursor and other tools)
+- **Interview-day plan and prompts:** [`INTERVIEW.md`](INTERVIEW.md)
 
-```
-brex-interview-playground/
-├── backend-kotlin/    # Kotlin Spring Boot Backend
-│   ├── src/
-│   │   └── main/
-│   │       ├── kotlin/
-│   │       │   └── brex/interview/
-│   │       │       ├── config/      # Application configuration
-│   │       │       ├── controller/  # REST controllers
-│   │       │       ├── graphql/     # GraphQL resolvers
-│   │       │       ├── model/       # Domain models
-│   │       │       ├── dto/         # Data transfer objects
-│   │       │       ├── repository/  # Data access layer
-│   │       │       └── service/     # Business logic
-│   │       └── resources/
-│   │           ├── graphql/         # GraphQL schema
-│   │           └── schema/          # Database schema
-│   └── test/                        # Test files
-├── backend-python/   # Python FastAPI Backend (Alternative)
-│   ├── src/
-│   │   └── app/
-│   │       ├── api/
-│   │       │   ├── graphql/     # GraphQL schema and resolvers
-│   │       │   └── rest/        # REST API endpoints
-│   │       ├── database/        # Database configuration
-│   │       ├── models/          # SQLAlchemy models
-│   │       └── schemas/         # Pydantic schemas
-│   └── tests/                   # Test files
-└── frontend/        # T3 Stack Frontend
-    ├── src/
-    │   ├── app/              # Next.js app router pages
-    │   ├── components/       # React components
-    │   ├── graphql/         # GraphQL queries and mutations
-    │   ├── lib/             # Utility functions and configurations
-    │   ├── styles/          # Global styles and Tailwind config
-    │   └── types/           # TypeScript type definitions
-    ├── public/              # Static assets
-    └── tests/               # Test files
-```
+## Requirements
+- **JDK 17 or 21** (`java -version`). The Gradle wrapper downloads Gradle itself.
+- **Node 20.19+ or 22.12+** (`node -v`)
+- `make` (preinstalled on macOS/Linux)
 
-### Backend Options
-
-You can choose between two backend implementations:
-
-#### Kotlin Spring Boot Backend
-
-The Kotlin backend is a Spring Boot application that provides:
-- REST and GraphQL APIs for simple message operations
-- H2 in-memory database
-- Basic message CRUD functionality
-
-#### Python FastAPI Backend (Alternative)
-
-The Python backend is a FastAPI application that provides:
-- REST and GraphQL APIs for simple message operations
-- SQLAlchemy with SQLite database
-- Strawberry GraphQL integration
-- Pydantic for data validation
-
-### Frontend (T3 Stack)
-
-The frontend is built with the T3 Stack, featuring:
-- Next.js 14 with App Router
-- TypeScript for type safety
-- Tailwind CSS for styling
-- Apollo Client for GraphQL integration
-- GraphQL Code Generator for type-safe GraphQL operations
-
-### Prerequisites
-
-For Kotlin backend:
-- JDK 11 or higher
-- Gradle (for building the project)
-
-For Python backend:
-- Python 3.8 or higher
-- Poetry (for dependency management)
-
-For frontend:
-- Node.js 18 or higher
-- npm or yarn
-
-## Development
-
-### Running the Backend
-
-#### Option 1: Kotlin Backend
-
-1. **Build the Project**:
-   ```bash
-   cd backend-kotlin
-   ./gradlew build
-   ```
-
-2. **Run the Application**:
-   ```bash
-   ./gradlew bootRun --console=plain
-   ```
-
-3. **Access the Application**:
-   - REST API: `http://localhost:8080/api/`
-      - i.e. `http://localhost:8080/api/messages/latest`
-   - GraphQL API: `http://localhost:8080/graphql`
-
-#### Option 2: Python Backend
-
-1. **Install Poetry** (if not already installed):
-   ```bash
-   curl -sSL https://install.python-poetry.org | python3 -
-   ```
-
-2. **Install Dependencies**:
-   ```bash
-   cd backend-python
-   poetry install
-   ```
-
-3. **Run the Development Server**:
-   ```bash
-   poetry run uvicorn src.app.main:app --reload --port 8080
-   ```
-
-4. **Access the Application**:
-   - REST API: `http://localhost:8080/api/`
-      - i.e. `http://localhost:8080/api/messages/latest`
-   - GraphQL Playground: `http://localhost:8080/graphql`
-
-### Running the Frontend
-
-1. **Install Dependencies**:
-   ```bash
-   cd frontend
-   npm install
-   ```
-
-2. **Start Development Server**:
-   ```bash
-   npm run dev
-   ```
-
-3. **Access the Application**:
-   Visit `http://localhost:3000` to access the application
-
-### GraphQL Development
-
-#### Generating TypeScript Types
-   The project uses GraphQL Code Generator to automatically generate TypeScript types from the GraphQL schema. **Make sure the backend is running when run this command.**
-   ```bash
-   npm run codegen
-   ```
-
-#### Testing GraphQL
-- Access the GraphQL IDE:
-  - For Kotlin backend: `http://localhost:8080/graphiql`
-  - For Python backend: `http://localhost:8080/graphql`
-
-- **Example Query**:
-    ```graphql
-    query {
-      latestMessages(limit: 10) {
-        id
-        content
-        createdAt
-      }
-    }
-    ```
-
-- **Example Mutation**:
-    ```graphql
-    mutation {
-      createMessage {
-        id
-        content
-        createdAt
-      }
-    }
-    ```
-
-### Running Tests
-
-#### Kotlin Backend Tests:
+## Quick start
 ```bash
-cd backend-kotlin
-./gradlew test
+make setup   # npm install, Playwright browser, Gradle build (first time only)
+make dev     # backend :8080 + frontend :5173. Open http://localhost:5173
+make check   # all tests, lint, and typecheck
 ```
 
-#### Python Backend Tests:
+Without `make`:
 ```bash
-cd backend-python
-poetry run pytest
+cd backend-kotlin && ./gradlew bootRun     # terminal 1
+cd frontend && npm install && npm run dev  # terminal 2
 ```
+
+## What's where
+```
+backend-kotlin/src/main/kotlin/brex/interview/
+  model/        JPA entities
+  repository/   Spring Data repositories
+  service/      business logic (@Transactional)
+  rest/         REST controllers (/api/...)
+  dto/          request/response DTOs + validation + mappers
+  error/        exceptions -> ProblemDetail JSON (404/409/400)
+backend-kotlin/src/main/resources/db/migration/   Flyway SQL migrations (V1__, V2__, ...)
+backend-kotlin/src/test/                           MockMvc integration tests
+
+frontend/src/
+  api/          typed REST client + generated schema.d.ts (make gen-api)
+  features/     one folder per feature: api.ts (query hooks), pages, dialogs, tests
+  components/ui shadcn-style components (button, dialog, table, badge, ...)
+  lib/utils.ts  cn(), timeAgo(), formatCents()
+  test/         test helpers (renderWithClient, mockFetch)
+frontend/e2e/   Playwright smoke test
+```
+
+## Useful URLs
+- App: http://localhost:5173
+- Swagger UI: http://localhost:8080/swagger-ui.html
+- OpenAPI JSON: http://localhost:8080/v3/api-docs
+- H2 console: http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:appdb`, user `sa`, empty password)
+
+## Troubleshooting
+- **Port in use:** `lsof -ti :8080 | xargs kill` (or `:5173`).
+- **Gradle error about the Java version:** install JDK 21 (for example `brew install openjdk@21`) and point `JAVA_HOME` at it.
+- **Frontend shows "Couldn't load messages":** the backend isn't running on :8080.
+- **TypeScript errors after a backend change:** restart the backend, then run `make gen-api`.
+- **Playwright can't find a browser:** `cd frontend && npx playwright install chromium`.
