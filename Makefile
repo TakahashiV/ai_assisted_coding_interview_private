@@ -27,7 +27,8 @@ gen-api: ## Regenerate frontend TS types from the running backend's OpenAPI spec
 check: check-backend check-frontend ## Definition of done: all tests + lint + typecheck
 
 check-backend: ## Backend tests + ktlint
-	cd backend-kotlin && ./gradlew ktlintFormat check --console=plain
+	cd backend-kotlin && ./gradlew ktlintFormat --console=plain -q
+	cd backend-kotlin && ./gradlew check --console=plain
 
 check-frontend: ## Frontend typecheck + lint + unit tests
 	cd frontend && npm run check

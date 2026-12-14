@@ -9,6 +9,9 @@ They grade: planning & scoping · AI collaboration · harness design · product 
 - [ ] AI tool open in the repo root (it reads `CLAUDE.md`/`AGENTS.md`)
 - [ ] Close Slack and email, turn notifications off
 
+## Shortcut: `/add-resource`
+In Claude Code (or Cursor), `/add-resource <feature description>` runs the whole flow (plan → backend → contract → frontend → check) and stops at checkpoints for your review. Use it when you want speed, or the step-by-step prompts below when you want finer control. Either way, **narrate and review at each checkpoint**.
+
 ## 0–5 min: Clarify and scope (don't touch the keyboard yet)
 Ask: Who is the user? What's the core job to be done? What's the single most important flow?
 Then say your scope out loud: "MVP = X, Y, Z. Out of scope: auth, pagination, ... I'll mention them at the end."

@@ -17,6 +17,9 @@ Read this whole file before changing code. Keep it up to date when conventions c
 | `make gen-api` | regenerate `frontend/src/api/schema.d.ts` from the running backend |
 | `make e2e` | Playwright smoke test of the real stack |
 
+CI (`.github/workflows/ci.yml`) runs backend check, frontend check + build, and e2e on every PR. Keep it green.
+Slash command `/add-resource <description>` (`.claude/commands/add-resource.md`) runs the full recipe below with checkpoints.
+
 Useful URLs: Swagger UI http://localhost:8080/swagger-ui.html, H2 console http://localhost:8080/h2-console (JDBC URL `jdbc:h2:mem:appdb`, user `sa`).
 
 ## Workflow rules
