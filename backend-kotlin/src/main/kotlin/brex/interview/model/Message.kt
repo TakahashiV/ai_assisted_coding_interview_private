@@ -4,18 +4,16 @@ import jakarta.persistence.Column
 import jakarta.persistence.Entity
 import jakarta.persistence.Id
 import jakarta.persistence.Table
-import java.time.LocalDateTime
+import java.time.Instant
 import java.util.UUID
 
 @Entity
 @Table(name = "messages")
-data class Message(
+class Message(
     @Id
-    val id: UUID? = null,
-
-    @Column(nullable = false)
-    val content: String = "Hello World",
-
-    @Column(nullable = false)
-    val createdAt: LocalDateTime? = null
+    val id: UUID = UUID.randomUUID(),
+    @Column(nullable = false, length = 500)
+    var content: String,
+    @Column(name = "created_at", nullable = false)
+    val createdAt: Instant = Instant.now()
 )
