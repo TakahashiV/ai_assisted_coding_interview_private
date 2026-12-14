@@ -54,8 +54,8 @@ export function MessagesPage() {
             role="alert"
             className="flex flex-col items-center gap-3 rounded-lg border border-dashed p-8 text-center"
           >
-            <AlertCircle className="size-6 text-destructive" />
-            <p className="text-sm text-muted-foreground">
+            <AlertCircle className="text-destructive size-6" />
+            <p className="text-muted-foreground text-sm">
               Couldn&apos;t load messages: {messages.error.message}
             </p>
             <Button variant="outline" size="sm" onClick={() => messages.refetch()}>
@@ -64,9 +64,9 @@ export function MessagesPage() {
           </div>
         ) : messages.data.length === 0 ? (
           <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed p-8 text-center">
-            <MessageSquare className="size-6 text-muted-foreground" />
+            <MessageSquare className="text-muted-foreground size-6" />
             <p className="font-medium">No messages yet</p>
-            <p className="text-sm text-muted-foreground">Post the first one to get started.</p>
+            <p className="text-muted-foreground text-sm">Post the first one to get started.</p>
           </div>
         ) : (
           <Table>
@@ -82,7 +82,9 @@ export function MessagesPage() {
             <TableBody>
               {messages.data.map((message) => (
                 <TableRow key={message.id}>
-                  <TableCell className="font-medium whitespace-pre-wrap">{message.content}</TableCell>
+                  <TableCell className="font-medium whitespace-pre-wrap">
+                    {message.content}
+                  </TableCell>
                   <TableCell
                     className="text-muted-foreground"
                     title={new Date(message.createdAt).toLocaleString()}

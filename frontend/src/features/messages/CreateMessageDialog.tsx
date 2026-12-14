@@ -80,7 +80,7 @@ export function CreateMessageDialog() {
               {content.length}/{MAX_LENGTH}
             </p>
             {createMessage.error && (
-              <p role="alert" className="text-sm text-destructive">
+              <p role="alert" className="text-destructive text-sm">
                 {createMessage.error.message}
               </p>
             )}

@@ -41,8 +41,7 @@ export class ApiError extends Error {
 export function unwrap<T>(result: { data?: T; error?: unknown; response: Response }): T {
   if (result.error !== undefined || !result.response.ok) {
     const problem = (result.error ?? {}) as ProblemDetail;
-    const message =
-      problem.detail || problem.title || `Request failed (${result.response.status})`;
+    const message = problem.detail || problem.title || `Request failed (${result.response.status})`;
     throw new ApiError(result.response.status, message);
   }
   return result.data as T;
